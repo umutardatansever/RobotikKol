@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Kamera El Takibi Test</title>
+    <script src="https://cdn.socket.io/4.5.4/socket.io.min.js"></script>
+    <style>
+        body { font-family: Arial; padding: 20px; background: #222; color: #fff; }
+        #video { border: 2px solid #0f0; }
+        .status { padding: 10px; margin: 10px 0; background: #333; }
+        button { padding: 15px 30px; font-size: 18px; margin: 5px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h1>🎥 Kamera El Takibi Test</h1>
+    
+    <div class="status">
+        <div>Backend Bağlantı: <span id="connection">Bağlanıyor...</span></div>
+        <div>Kamera: <span id="camera">Kapalı</span></div>
+        <div>El Tespiti: <span id="hands">0 el</span></div>
+        <div>Hareket: <span id="gesture">-</span></div>
+    </div>
+    
+    <button onclick="startTracking()">▶️ Başlat</button>
+    <button onclick="stopTracking()">⏹️ Durdur</button>
+    
+    <div id="debug" style="margin-top:20px; font-family: monospace; font-size: 12px;"></div>
+    
+    <script>
+        let socket = io('http://localhost:5000');
+        
+        function log(msg) {
+            console.log(msg);
+            document.getElementById('debug').innerHTML += msg + '<br>';
+        }
+        
+        socket.on('connect', () => {
+            log('✅ Backend bağlantısı kuruldu!');
+            document.getElementById('connection').textContent = 'Bağlı ✅';
+        });
+        
+        socket.on('disconnect', () => {
+            log('❌ Backend bağlantısı kesildi');
+            document.getElementById('connection').textContent = 'Kesildi ❌';
+        });
+        
+        socket.on('response', (data) => {
+            log('Backend cevap: ' + JSON.stringify(data));
+        });
+        
+        socket.on('camera_ready', (data) => {
+            log('📷 Kamera hazır: ' + JSON.stringify(data));
+            document.getElementById('camera').textContent = 'Çalışıyor ✅';
+        });
+        
+        socket.on('camera_error', (data) => {
+            log('❌ Kamera hatası: ' + JSON.stringify(data));
+            document.getElementById('camera').textContent = 'Hata ❌';
+        });
+        
+        socket.on('hand_data', (data) => {
+            if (data.detected) {
+                const handCount = data.hands.length;
+                document.getElementById('hands').textContent = handCount + ' el tespit edildi';
+                
+                if (data.hands[0]) {
+                    const gesture = data.hands[0].gesture || 'bilinmiyor';
+                    document.getElementById('gesture').textContent = gesture;
+                }
+            } else {
+                document.getElementById('hands').textContent = '0 el';
+                document.getElementById('gesture').textContent = '-';
+            }
+        });
+        
+        function startTracking() {
+            log('▶️ Başlat komutu gönderiliyor...');
+            socket.emit('start_tracking');
+        }
+        
+        function stopTracking() {
+            log('⏹️ Durdur komutu gönderiliyor...');
+            socket.emit('stop_tracking');
+        }
+        
+        log('Sayfa yüklendi, başlat butonuna tıkla!');
+    </script>
+</body>
+</html>

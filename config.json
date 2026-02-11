@@ -1,0 +1,46 @@
+{
+  "app": {
+    "name": "EEZYbot ARM MK2 - Sanal Nesne Kontrolü",
+    "version": "1.0.0",
+    "description": "El hareketleri ile sanal 3D ortamda nesne tutup bırakabilme sistemi"
+  },
+  "server": {
+    "host": "localhost",
+    "port": 5000,
+    "debug": true,
+    "cors": {
+      "enabled": true,
+      "origins": ["*"]
+    }
+  },
+  "camera": {
+    "width": 640,
+    "height": 480,
+    "fps": 30,
+    "device_index": 0,
+    "mirror": true
+  },
+  "hand_tracking": {
+    "max_hands": 2,
+    "min_detection_confidence": 0.7,
+    "min_tracking_confidence": 0.5,
+    "static_mode": false
+  },
+  "gesture_recognition": {
+    "pinch_distance_threshold": 50,
+    "grab_confidence_threshold": 0.6,
+    "history_size": 5
+  },
+  "3d_scene": {
+    "background_color": "#1a1a1a",
+    "camera_fov": 75,
+    "camera_position": [0, 2, 5],
+    "render_resolution": "fullscreen"
+  },
+  "physics": {
+    "gravity": 0.01,
+    "bounce_damping": 0.6,
+    "air_friction": 0.98,
+    "ground_level": 0.25
+  }
+}

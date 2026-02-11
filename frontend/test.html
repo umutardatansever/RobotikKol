@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Kamera Test</title>
+</head>
+<body>
+    <h1>Kamera Test</h1>
+    <video id="video" width="640" height="480" autoplay></video>
+    <p id="status">Kamera başlatılıyor...</p>
+    
+    <script>
+        const video = document.getElementById('video');
+        const status = document.getElementById('status');
+        
+        navigator.mediaDevices.getUserMedia({ video: true, audio: false })
+            .then(stream => {
+                video.srcObject = stream;
+                status.textContent = '✅ Kamera çalışıyor!';
+                console.log('Kamera başarıyla açıldı');
+            })
+            .catch(error => {
+                status.textContent = '❌ Kamera hatası: ' + error.message;
+                console.error('Kamera hatası:', error);
+            });
+    </script>
+</body>
+</html>

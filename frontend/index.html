@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="EEZYbot ARM MK2 - Klavye ile sanal 3D ortamda robotik kol kontrolü">
+    <title>EEZYbot ARM MK2 - Sanal Nesne Kontrol</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <div id="main-container">
+        <!-- 3D Canvas -->
+        <div id="canvas-container"></div>
+
+        <!-- Keyboard Controls -->
+        <div id="keyboard-controls">
+            <div class="key-row">
+                <div class="key-item"><kbd>Q</kbd><span>Dirsek↑</span></div>
+                <div class="key-item"><kbd>W</kbd><span>Omuz↑</span></div>
+                <div class="key-item"><kbd>E</kbd><span>Dirsek↓</span></div>
+                <div class="key-item"><kbd>R</kbd><span>Bilek↑</span></div>
+            </div>
+            <div class="key-row">
+                <div class="key-item"><kbd>A</kbd><span>Sol</span></div>
+                <div class="key-item"><kbd>S</kbd><span>Omuz↓</span></div>
+                <div class="key-item"><kbd>D</kbd><span>Sağ</span></div>
+                <div class="key-item"><kbd>F</kbd><span>Bilek↓</span></div>
+            </div>
+            <div class="key-row">
+                <div class="key-item space-key"><kbd>SPACE</kbd><span>Tut / Bırak</span></div>
+            </div>
+        </div>
+
+        <!-- Control Panel -->
+        <div id="control-panel">
+            <div class="panel-title">🦾 EEZYbot ARM MK2</div>
+
+            <div class="status-section">
+                <div class="status-item">
+                    <span class="status-label">Mod:</span>
+                    <span id="camera-status" class="status-value">Yükleniyor...</span>
+                </div>
+                <div class="status-item">
+                    <span class="status-label">Durum:</span>
+                    <span id="tracking-status" class="status-value">-</span>
+                </div>
+            </div>
+
+            <div class="gesture-section">
+                <div class="gesture-title">Kol Durumu</div>
+                <div id="gesture-display" class="gesture-box">✋ Serbest</div>
+                <div id="hand-position" class="gesture-box" style="font-size: 0.85em;">X: 0.00, Y: 0.00</div>
+            </div>
+
+            <div class="object-section">
+                <div class="object-title">Nesne</div>
+                <div id="object-status" class="status-box">
+                    <div>Tutuluyor mu: <span id="is-grabbed">Hayır</span></div>
+                    <div>Gripper: <span id="grab-position">-</span></div>
+                </div>
+            </div>
+
+            <div class="button-group">
+                <button id="reset-btn" class="btn btn-secondary">↺ Sıfırla</button>
+            </div>
+
+            <div class="help-section">
+                <div class="help-title">⌨️ Kontroller</div>
+                <ul>
+                    <li><strong>W / S:</strong> Omuz yukarı / aşağı</li>
+                    <li><strong>Q / E:</strong> Dirsek yukarı / aşağı</li>
+                    <li><strong>A / D:</strong> Sola / sağa döndür</li>
+                    <li><strong>R / F:</strong> Bilek yukarı / aşağı</li>
+                    <li><strong>SPACE:</strong> Tut / Bırak</li>
+                </ul>
+                <p style="margin-top:10px; font-size:11px; color:#6b7280;">
+                    Kolu nesneye yaklaştırıp SPACE'e basın
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/scene-setup.js"></script>
+    <script src="js/browser-hand-tracking.js"></script>
+</body>
+
+</html>
